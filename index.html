@@ -10,7 +10,6 @@
     --card-in: rgba(15, 23, 34, 0.45);
     --right-bg: rgba(255, 255, 255, 0.06);
     --pill: rgba(255, 255, 255, 0.14);
-    --accent: #facc15;
     --text: #ffffff;
     --muted: rgba(255, 255, 255, 0.68);
   }
@@ -20,7 +19,7 @@
     width: 100%; height: 100%;
     background: var(--bg);
     border-radius: 26px;
-    padding: 14px;
+    padding: 38px 14px 14px 14px;
     display: grid;
     grid-template-columns: 1.18fr 0.82fr;
     gap: 12px;
@@ -30,44 +29,44 @@
   .top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .st { font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); }
   .pill { background: var(--pill); padding: 4px 10px; border-radius: 14px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-  .mid { display: flex; align-items: center; gap: 12px; margin: auto 0; min-width: 0; }
+  .mid { display: flex; align-items: center; gap: 10px; margin: auto 0; min-width: 0; }
   .ico {
-    width: 46px; height: 46px; flex-shrink: 0;
+    width: 44px; height: 44px; flex-shrink: 0;
     background: rgba(255, 255, 255, 0.08);
     border-radius: 14px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 23px;
+    font-size: 22px;
   }
   .info { min-width: 0; }
-  .name { font-size: 19px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name { font-size: 18px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cab { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 3px; }
   .tbox {
     background: var(--card-in);
     border-radius: 16px;
-    padding: 10px 14px;
+    padding: 9px 12px;
   }
   .tlbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .tval { font-size: 24px; font-weight: 800; letter-spacing: 0.5px; margin-top: 2px; line-height: 1.1; }
-  .foot { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .tval { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; margin-top: 2px; line-height: 1.1; }
+  .foot { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
   .range { font-size: 12px; font-weight: 700; color: var(--muted); }
-  .dots { display: flex; align-items: center; gap: 5px; }
-  .dot { width: 6px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.25); }
+  .dots { display: flex; align-items: center; gap: 4px; }
+  .dot { width: 5px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.25); }
   .dot.done { background: #ffffff; }
-  .dot.act { width: 18px; background: rgba(255, 255, 255, 0.85); }
+  .dot.act { width: 16px; background: rgba(255, 255, 255, 0.85); }
   .right {
     background: var(--right-bg);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 20px;
-    padding: 12px;
+    padding: 10px 12px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
-  .rhdr { font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-  .nlist { display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .rhdr { font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .nlist { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
   .nitem { display: flex; flex-direction: column; }
-  .nname { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .nmeta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .nname { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nmeta { font-size: 11px; color: var(--muted); margin-top: 1px; }
 </style>
 </head>
 <body>
@@ -75,21 +74,21 @@
   <div class="left">
     <div class="top">
       <span class="st" id="st">СЕЙЧАС</span>
-      <span class="pill" id="pill">Уроков: 6</span>
+      <span class="pill" id="pill">8В</span>
     </div>
     <div class="mid">
-      <div class="ico" id="ico">⚡</div>
+      <div class="ico" id="ico">📘</div>
       <div class="info">
-        <div class="name" id="name">Физика</div>
-        <div class="cab" id="cab">каб. 213</div>
+        <div class="name" id="name">Загрузка</div>
+        <div class="cab" id="cab">каб. --</div>
       </div>
     </div>
     <div class="tbox">
-      <div class="tlbl" id="tlbl">До начала урока</div>
-      <div class="tval" id="tval">00:00</div>
+      <div class="tlbl" id="tlbl">Статус</div>
+      <div class="tval" id="tval">--:--</div>
     </div>
     <div class="foot">
-      <div class="range" id="range">08:00 – 08:40</div>
+      <div class="range" id="range">08:00</div>
       <div class="dots" id="dots"></div>
     </div>
   </div>
@@ -118,54 +117,67 @@
   }
 
   const schedule = {
-    1: [
-      { n: 'Классный час', c: '201', i: '💬' },
-      { n: 'Русский язык', c: '304', i: '✍️' },
-      { n: 'Алгебра', c: '105', i: '➗' },
-      { n: 'География', c: '210', i: '🌍' },
-      { n: 'История', c: '302', i: '🏛️' },
-      { n: 'Английский', c: '208', i: '🇬🇧' }
-    ],
-    2: [
-      { n: 'Алгебра', c: '105', i: '➗' },
-      { n: 'Литература', c: '205', i: '📖' },
-      { n: 'Биология', c: '301', i: '🌿' },
-      { n: 'Информатика', c: '112', i: '💻' },
-      { n: 'Физика', c: '213', i: '⚡' },
-      { n: 'Алгебра', c: '105', i: '➗' }
-    ],
-    3: [
-      { n: 'Геометрия', c: '105', i: '📐' },
-      { n: 'Русский язык', c: '304', i: '✍️' },
-      { n: 'Химия', c: '308', i: '🧪' },
-      { n: 'История', c: '302', i: '🏛️' },
-      { n: 'Английский', c: '208', i: '🇬🇧' },
-      { n: 'ОБЗР', c: '104', i: '🛡️' }
-    ],
-    4: [
-      { n: 'Геометрия', c: '105', i: '📐' },
-      { n: 'Физика', c: '213', i: '⚡' },
-      { n: 'Обществознание', c: '302', i: '⚖️' },
-      { n: 'Литература', c: '205', i: '📖' },
-      { n: 'География', c: '210', i: '🌍' },
-      { n: 'Труд', c: '101', i: '🛠️' }
-    ],
-    5: [
-      { n: 'Классный час', c: '201', i: '💬' },
-      { n: 'Биология', c: '301', i: '🌿' },
-      { n: 'Химия', c: '308', i: '🧪' },
-      { n: 'Алгебра', c: '105', i: '➗' },
-      { n: 'Физкультура', c: 'Спортзал', i: '🏃' }
-    ]
+    1: {
+      dur: 30,
+      items: [
+        { n: 'Классный час', c: '205', i: '💬' },
+        { n: 'Вероятность и ст.', c: '103', i: '📊' },
+        { n: 'География', c: '306', i: '🌍' },
+        { n: 'Английский', c: '314/316', i: '🇬🇧' },
+        { n: 'Черчение', c: '305', i: '📐' },
+        { n: 'Информатика', c: '105/312', i: '💻' },
+        { n: 'История', c: '302', i: '🏛️' },
+        { n: 'Русский язык', c: '205', i: '✍️' }
+      ]
+    },
+    2: {
+      dur: 40,
+      items: [
+        { n: 'Алгебра', c: '105', i: '➗' },
+        { n: 'Литература', c: '205', i: '📖' },
+        { n: 'Химия', c: '310', i: '🧪' },
+        { n: 'Английский', c: '314/214', i: '🇬🇧' },
+        { n: 'Физика', c: '213', i: '⚡' },
+        { n: 'Алгебра', c: '105', i: '➗' }
+      ]
+    },
+    3: {
+      dur: 40,
+      items: [
+        { n: 'Русский язык', c: '205', i: '✍️' },
+        { n: 'Биология', c: '209', i: '🌿' },
+        { n: 'История', c: '302', i: '🏛️' },
+        { n: 'Физкультура', c: 'С/З', i: '🏃' },
+        { n: 'Геометрия', c: '214', i: '📐' },
+        { n: 'Английский', c: '314/212', i: '🇬🇧' },
+        { n: 'ОБЖ', c: '106', i: '🛡️' }
+      ]
+    },
+    4: {
+      dur: 40,
+      items: [
+        { n: 'Русский язык', c: '205', i: '✍️' },
+        { n: 'Алгебра', c: '305', i: '➗' },
+        { n: 'Труд', c: '211/108', i: '🛠️' },
+        { n: 'География', c: '306', i: '🌍' },
+        { n: 'Химия', c: '310', i: '🧪' },
+        { n: 'Физкультура', c: 'С/З', i: '🏃' }
+      ]
+    },
+    5: {
+      dur: 35,
+      items: [
+        { n: 'Классный час', c: '205', i: '💬' },
+        { n: 'Музыка', c: 'А/З', i: '🎵' },
+        { n: 'Литература', c: '205', i: '📖' },
+        { n: 'Физкультура', c: 'С/З', i: '🏃' },
+        { n: 'Биология', c: '209', i: '🌿' },
+        { n: 'Геометрия', c: '303', i: '📐' },
+        { n: 'Физика', c: '213', i: '⚡' },
+        { n: 'История', c: '302', i: '🏛️' }
+      ]
+    }
   };
-
-  const bells = [,
- ,
- ,
- ,
- ,
-    [730, 770]
-  ];
 
   const now = new Date();
   const d = now.getDay();
@@ -182,8 +194,8 @@
   const elDots = document.getElementById('dots');
   const elNlist = document.getElementById('nlist');
 
-  const list = schedule[d];
-  if (!list) {
+  const dayData = schedule[d];
+  if (!dayData) {
     elSt.textContent = 'ВЫХОДНОЙ';
     elPill.textContent = '8В';
     elIco.textContent = '😎';
@@ -195,17 +207,24 @@
     return;
   }
 
+  const list = dayData.items;
+  const dur = dayData.dur;
   const total = list.length;
-  let activeIdx = -1;
-  let isBreak = false;
 
+  const bells = [];
+  let cur = 480;
+  for (let i = 0; i < total; i++) {
+    bells.push([cur, cur + dur]);
+    cur += dur + 10;
+  }
+
+  let activeIdx = -1;
   for (let i = 0; i < total; i++) {
     const [s, e] = bells[i];
     if (m < s) {
       activeIdx = i;
-      isBreak = true;
       const diff = s - m;
-      const canteen = (i === 3 && m >= 620);
+      const canteen = (i === 3);
       elSt.textContent = i === 0 ? 'ДО УРОКОВ' : (canteen ? 'СТОЛОВАЯ' : 'ПЕРЕМЕНА');
       elPill.textContent = 'Урок ' + (i + 1) + ' из ' + total;
       elIco.textContent = list[i].i;
@@ -218,7 +237,6 @@
     }
     if (m < e) {
       activeIdx = i;
-      isBreak = false;
       const diff = e - m;
       elSt.textContent = 'ИДЁТ УРОК';
       elPill.textContent = 'Урок ' + (i + 1) + ' из ' + total;
@@ -250,9 +268,8 @@
     elDots.appendChild(dot);
   }
 
-  const nextStart = isBreak ? activeIdx + 1 : activeIdx + 1;
   let shown = 0;
-  for (let i = nextStart; i < total && shown < 3; i++) {
+  for (let i = activeIdx + 1; i < total && shown < 3; i++) {
     const [s] = bells[i];
     const item = document.createElement('div');
     item.className = 'nitem';
