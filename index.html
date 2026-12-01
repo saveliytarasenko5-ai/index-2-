@@ -6,151 +6,272 @@
 <title>Виджет 8В</title>
 <style>
   :root {
-    --bg1: #10b981;
-    --bg2: #047857;
-    --box: rgba(0, 0, 0, 0.22);
+    --bg: #263140;
+    --card-in: rgba(15, 23, 34, 0.45);
+    --right-bg: rgba(255, 255, 255, 0.06);
+    --pill: rgba(255, 255, 255, 0.14);
+    --accent: #facc15;
     --text: #ffffff;
-    --muted: rgba(255, 255, 255, 0.8);
+    --muted: rgba(255, 255, 255, 0.68);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
-  .card {
+  .widget {
     width: 100%; height: 100%;
-    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    background: var(--bg);
+    border-radius: 26px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 12px;
     color: var(--text);
-    border-radius: 22px;
-    padding: 14px 16px;
+  }
+  .left { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .st { font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); }
+  .pill { background: var(--pill); padding: 4px 10px; border-radius: 14px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .mid { display: flex; align-items: center; gap: 12px; margin: auto 0; min-width: 0; }
+  .ico {
+    width: 46px; height: 46px; flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 23px;
+  }
+  .info { min-width: 0; }
+  .name { font-size: 19px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cab { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+  .tbox {
+    background: var(--card-in);
+    border-radius: 16px;
+    padding: 10px 14px;
+  }
+  .tlbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .tval { font-size: 24px; font-weight: 800; letter-spacing: 0.5px; margin-top: 2px; line-height: 1.1; }
+  .foot { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .range { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .dots { display: flex; align-items: center; gap: 5px; }
+  .dot { width: 6px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.25); }
+  .dot.done { background: #ffffff; }
+  .dot.act { width: 18px; background: rgba(255, 255, 255, 0.85); }
+  .right {
+    background: var(--right-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    overflow: hidden;
   }
-  .top { display: flex; justify-content: space-between; align-items: center; }
-  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
-  .pill { background: rgba(255,255,255,0.2); padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 700; }
-  .main { margin: auto 0; }
-  .lesson { font-size: 21px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sub { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 500; }
-  .bottom {
-    background: var(--box);
-    border-radius: 14px;
-    padding: 8px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .timer-label { font-size: 11px; color: var(--muted); }
-  .timer-val { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
+  .rhdr { font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .nlist { display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .nitem { display: flex; flex-direction: column; }
+  .nname { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nmeta { font-size: 11px; color: var(--muted); margin-top: 2px; }
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="top">
-    <span class="badge" id="status">СЕЙЧАС</span>
-    <span class="pill" id="dayInfo">8В</span>
+<div class="widget">
+  <div class="left">
+    <div class="top">
+      <span class="st" id="st">СЕЙЧАС</span>
+      <span class="pill" id="pill">Уроков: 6</span>
+    </div>
+    <div class="mid">
+      <div class="ico" id="ico">⚡</div>
+      <div class="info">
+        <div class="name" id="name">Физика</div>
+        <div class="cab" id="cab">каб. 213</div>
+      </div>
+    </div>
+    <div class="tbox">
+      <div class="tlbl" id="tlbl">До начала урока</div>
+      <div class="tval" id="tval">00:00</div>
+    </div>
+    <div class="foot">
+      <div class="range" id="range">08:00 – 08:40</div>
+      <div class="dots" id="dots"></div>
+    </div>
   </div>
-  <div class="main">
-    <div class="lesson" id="lessonName">Загрузка...</div>
-    <div class="sub" id="nextInfo">Расписание звонков</div>
-  </div>
-  <div class="bottom">
-    <span class="timer-label" id="timeLabel">Статус</span>
-    <span class="timer-val" id="timeVal">--:--</span>
+  <div class="right">
+    <div class="rhdr">ДАЛЬШЕ</div>
+    <div class="nlist" id="nlist"></div>
   </div>
 </div>
 <script>
 (function() {
   const themes = {
-    green:  ['#10b981', '#047857'],
-    blue:   ['#3b82f6', '#1d4ed8'],
-    purple: ['#8b5cf6', '#5b21b6'],
-    pink:   ['#ec4899', '#be185d'],
-    teal:   ['#14b8a6', '#0f766e'],
-    indigo: ['#6366f1', '#3730a3'],
-    red:    ['#ef4444', '#b91c1c'],
-    dark:   ['#334155', '#0f172a']
+    dark:   ['#263140', 'rgba(15, 23, 34, 0.45)'],
+    green:  ['#0f9d68', 'rgba(4, 60, 38, 0.45)'],
+    cyan:   ['#0891b2', 'rgba(12, 74, 110, 0.45)'],
+    purple: ['#7c3aed', 'rgba(46, 16, 101, 0.45)'],
+    blue:   ['#2563eb', 'rgba(23, 37, 84, 0.45)'],
+    pink:   ['#e11d48', 'rgba(76, 5, 25, 0.45)'],
+    lime:   ['#4d7c0f', 'rgba(26, 46, 5, 0.45)'],
+    red:    ['#dc2626', 'rgba(69, 10, 10, 0.45)']
   };
 
   const t = new URLSearchParams(location.search).get('theme');
   if (t && themes[t]) {
-    document.documentElement.style.setProperty('--bg1', themes[t][0]);
-    document.documentElement.style.setProperty('--bg2', themes[t][1]);
+    document.documentElement.style.setProperty('--bg', themes[t][0]);
+    document.documentElement.style.setProperty('--card-in', themes[t][1]);
   }
 
   const schedule = {
-    1: ['Классный час', 'Русский язык', 'Алгебра', 'География', 'История', 'Английский'],
-    2: ['Геометрия', 'Физика', 'Литература', 'Биология', 'Информатика', 'Физкультура'],
-    3: ['Алгебра', 'Русский язык', 'Химия', 'История', 'Английский', 'ОБЗР'],
-    4: ['Геометрия', 'Физика', 'Обществознание', 'Литература', 'География', 'Труд'],
-    5: ['Классный час', 'Биология', 'Химия', 'Алгебра', 'Физкультура']
+    1: [
+      { n: 'Классный час', c: '201', i: '💬' },
+      { n: 'Русский язык', c: '304', i: '✍️' },
+      { n: 'Алгебра', c: '105', i: '➗' },
+      { n: 'География', c: '210', i: '🌍' },
+      { n: 'История', c: '302', i: '🏛️' },
+      { n: 'Английский', c: '208', i: '🇬🇧' }
+    ],
+    2: [
+      { n: 'Алгебра', c: '105', i: '➗' },
+      { n: 'Литература', c: '205', i: '📖' },
+      { n: 'Биология', c: '301', i: '🌿' },
+      { n: 'Информатика', c: '112', i: '💻' },
+      { n: 'Физика', c: '213', i: '⚡' },
+      { n: 'Алгебра', c: '105', i: '➗' }
+    ],
+    3: [
+      { n: 'Геометрия', c: '105', i: '📐' },
+      { n: 'Русский язык', c: '304', i: '✍️' },
+      { n: 'Химия', c: '308', i: '🧪' },
+      { n: 'История', c: '302', i: '🏛️' },
+      { n: 'Английский', c: '208', i: '🇬🇧' },
+      { n: 'ОБЗР', c: '104', i: '🛡️' }
+    ],
+    4: [
+      { n: 'Геометрия', c: '105', i: '📐' },
+      { n: 'Физика', c: '213', i: '⚡' },
+      { n: 'Обществознание', c: '302', i: '⚖️' },
+      { n: 'Литература', c: '205', i: '📖' },
+      { n: 'География', c: '210', i: '🌍' },
+      { n: 'Труд', c: '101', i: '🛠️' }
+    ],
+    5: [
+      { n: 'Классный час', c: '201', i: '💬' },
+      { n: 'Биология', c: '301', i: '🌿' },
+      { n: 'Химия', c: '308', i: '🧪' },
+      { n: 'Алгебра', c: '105', i: '➗' },
+      { n: 'Физкультура', c: 'Спортзал', i: '🏃' }
+    ]
   };
 
-  const bells = [
-    [480, 520, '1 урок'],
-    [530, 570, '2 урок'],
-    [580, 620, '3 урок'],
-    [630, 670, '4 урок'],
-    [680, 720, '5 урок'],
-    [730, 770, '6 урок']
+  const bells = [,
+ ,
+ ,
+ ,
+ ,
+    [730, 770]
   ];
 
-  const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   const now = new Date();
   const d = now.getDay();
   const m = now.getHours() * 60 + now.getMinutes();
 
-  const elStatus = document.getElementById('status');
-  const elDay = document.getElementById('dayInfo');
-  const elLesson = document.getElementById('lessonName');
-  const elNext = document.getElementById('nextInfo');
-  const elLabel = document.getElementById('timeLabel');
-  const elVal = document.getElementById('timeVal');
+  const elSt = document.getElementById('st');
+  const elPill = document.getElementById('pill');
+  const elIco = document.getElementById('ico');
+  const elName = document.getElementById('name');
+  const elCab = document.getElementById('cab');
+  const elTlbl = document.getElementById('tlbl');
+  const elTval = document.getElementById('tval');
+  const elRange = document.getElementById('range');
+  const elDots = document.getElementById('dots');
+  const elNlist = document.getElementById('nlist');
 
-  const todayList = schedule[d];
-  elDay.textContent = days[d] + ' • Уроков: ' + (todayList ? todayList.length : 0);
-
-  if (!todayList) {
-    elStatus.textContent = 'ВЫХОДНОЙ';
-    elLesson.textContent = 'Уроков нет';
-    elNext.textContent = 'Отдыхаем до понедельника';
-    elLabel.textContent = 'Статус';
-    elVal.textContent = 'Свободно';
+  const list = schedule[d];
+  if (!list) {
+    elSt.textContent = 'ВЫХОДНОЙ';
+    elPill.textContent = '8В';
+    elIco.textContent = '😎';
+    elName.textContent = 'Уроков нет';
+    elCab.textContent = 'Отдыхаем';
+    elTlbl.textContent = 'Статус';
+    elTval.textContent = 'Свободно';
+    elRange.textContent = 'До понедельника';
     return;
   }
 
-  const count = todayList.length;
-  for (let i = 0; i < count; i++) {
-    const [start, end, name] = bells[i];
-    if (m < start) {
-      const diff = start - m;
-      const isCanteen = (i === 3 && m >= 620);
-      elStatus.textContent = i === 0 ? 'ДО УРОКОВ' : (isCanteen ? 'СТОЛОВАЯ (10 МИН)' : 'ПЕРЕМЕНА');
-      elLesson.textContent = (i + 1) + '. ' + todayList[i];
-      elNext.textContent = isCanteen ? 'Идём в столовую • начало в 10:30' : 'Начало в ' + fmt(start);
-      elLabel.textContent = 'До звонка';
-      elVal.textContent = diff + ' мин';
-      return;
+  const total = list.length;
+  let activeIdx = -1;
+  let isBreak = false;
+
+  for (let i = 0; i < total; i++) {
+    const [s, e] = bells[i];
+    if (m < s) {
+      activeIdx = i;
+      isBreak = true;
+      const diff = s - m;
+      const canteen = (i === 3 && m >= 620);
+      elSt.textContent = i === 0 ? 'ДО УРОКОВ' : (canteen ? 'СТОЛОВАЯ' : 'ПЕРЕМЕНА');
+      elPill.textContent = 'Урок ' + (i + 1) + ' из ' + total;
+      elIco.textContent = list[i].i;
+      elName.textContent = list[i].n;
+      elCab.textContent = 'каб. ' + list[i].c;
+      elTlbl.textContent = 'До начала урока';
+      elTval.textContent = fmtDur(diff);
+      elRange.textContent = fmtTime(s) + ' – ' + fmtTime(e);
+      break;
     }
-    if (m < end) {
-      const diff = end - m;
-      elStatus.textContent = 'ИДЁТ ' + (i + 1) + ' УРОК';
-      elLesson.textContent = todayList[i];
-      elNext.textContent = (i + 1 < count) ? ('Дальше: ' + todayList[i + 1]) : 'Последний урок на сегодня';
-      elLabel.textContent = 'До перемены';
-      elVal.textContent = diff + ' мин';
-      return;
+    if (m < e) {
+      activeIdx = i;
+      isBreak = false;
+      const diff = e - m;
+      elSt.textContent = 'ИДЁТ УРОК';
+      elPill.textContent = 'Урок ' + (i + 1) + ' из ' + total;
+      elIco.textContent = list[i].i;
+      elName.textContent = list[i].n;
+      elCab.textContent = 'каб. ' + list[i].c;
+      elTlbl.textContent = 'До конца урока';
+      elTval.textContent = fmtDur(diff);
+      elRange.textContent = fmtTime(s) + ' – ' + fmtTime(e);
+      break;
     }
   }
 
-  elStatus.textContent = 'ФИНИШ';
-  elLesson.textContent = 'Уроки окончены';
-  elNext.textContent = 'Можно отдыхать';
-  elLabel.textContent = 'Время';
-  elVal.textContent = fmt(m);
+  if (activeIdx === -1) {
+    activeIdx = total;
+    elSt.textContent = 'ФИНИШ';
+    elPill.textContent = 'Уроков: ' + total;
+    elIco.textContent = '✅';
+    elName.textContent = 'Уроки окончены';
+    elCab.textContent = 'Можно домой';
+    elTlbl.textContent = 'Текущее время';
+    elTval.textContent = fmtTime(m);
+    elRange.textContent = 'Все ' + total + ' уроков позади';
+  }
 
-  function fmt(mins) {
-    const hh = String(Math.floor(mins / 60)).padStart(2, '0');
-    const mm = String(mins % 60).padStart(2, '0');
-    return hh + ':' + mm;
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i < activeIdx ? ' done' : (i === activeIdx ? ' act' : ''));
+    elDots.appendChild(dot);
+  }
+
+  const nextStart = isBreak ? activeIdx + 1 : activeIdx + 1;
+  let shown = 0;
+  for (let i = nextStart; i < total && shown < 3; i++) {
+    const [s] = bells[i];
+    const item = document.createElement('div');
+    item.className = 'nitem';
+    item.innerHTML = '<div class="nname">' + list[i].i + ' ' + list[i].n + '</div>' +
+                     '<div class="nmeta">' + fmtTime(s) + ' • каб. ' + list[i].c + '</div>';
+    elNlist.appendChild(item);
+    shown++;
+  }
+  if (shown === 0) {
+    elNlist.innerHTML = '<div class="nmeta">Больше уроков сегодня нет</div>';
+  }
+
+  function fmtTime(mins) {
+    return String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+  }
+  function fmtDur(mins) {
+    const h = Math.floor(mins / 60);
+    const mm = mins % 60;
+    return String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
   }
 })();
 </script>
